@@ -11,6 +11,9 @@ import type { Route } from "./+types/root";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
+	{ rel: "manifest", href: "/manifest.webmanifest" },
+	{ rel: "icon", href: "/favicon.ico", sizes: "any" },
+	{ rel: "apple-touch-icon", href: "/icon-192.png" },
 	{ rel: "preconnect", href: "https://fonts.googleapis.com" },
 	{
 		rel: "preconnect",
@@ -25,10 +28,15 @@ export const links: Route.LinksFunction = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en">
+		<html lang="fa">
 			<head>
 				<meta charSet="utf-8" />
-				<meta name="viewport" content="width=device-width, initial-scale=1" />
+				<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+				<meta name="theme-color" content="#111827" />
+				<meta name="mobile-web-app-capable" content="yes" />
+				<meta name="apple-mobile-web-app-capable" content="yes" />
+				<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+				<meta name="apple-mobile-web-app-title" content="RRAI1" />
 				<Meta />
 				<Links />
 			</head>
@@ -36,6 +44,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				{children}
 				<ScrollRestoration />
 				<Scripts />
+				<script src="/pwa-register.js" defer></script>
 			</body>
 		</html>
 	);
@@ -46,17 +55,17 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-	let message = "Oops!";
-	let details = "An unexpected error occurred.";
+	let message = "خطا!";
+	let details = "خطای غیرمنتظره‌ای رخ داد.";
 	let stack: string | undefined;
 
 	if (isRouteErrorResponse(error)) {
-		message = error.status === 404 ? "404" : "Error";
-		details =
-			error.status === 404
-				? "The requested page could not be found."
-				: error.statusText || details;
+		message = error.status === 404 ? "یافت نشد" : "خطا";
+		details = error.status === 404
+			? "صفحه موردنظر پیدا نشد."
+			: error.statusText || details;
 	} else if (import.meta.env.DEV && error && error instanceof Error) {
+		message = "خطا!";
 		details = error.message;
 		stack = error.stack;
 	}
