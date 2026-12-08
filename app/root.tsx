@@ -12,8 +12,8 @@ import "./app.css";
 
 export const links: Route.LinksFunction = () => [
 	{ rel: "manifest", href: "/manifest.webmanifest" },
-	{ rel: "icon", href: "/favicon.ico", sizes: "any" },
-	{ rel: "apple-touch-icon", href: "/icon-192.png" },
+	{ rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
+	{ rel: "apple-touch-icon", href: "/icon.svg" },
 	{ rel: "preconnect", href: "https://fonts.googleapis.com" },
 	{
 		rel: "preconnect",
